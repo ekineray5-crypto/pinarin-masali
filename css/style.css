@@ -872,3 +872,17 @@ body.gece .yuvarlak-buton { background: rgba(255,255,255,.18); color: #ffe3ee; }
 .tunel-isaret .isaret-cumle { font-family: var(--f-el); font-size: clamp(2rem, 9.5vw, 2.6rem); line-height: 1.15; color: #6e3d63; }
 .tunel-isaret .isaret-gun { font-size: .95rem; color: #8a6a80; margin-top: 2px; }
 .tunel-sayfasi.duz .tunel-oge.tunel-isaret { padding-bottom: 26px; }
+/* Yazısız anı: fotoğraf ekranın ortasında, biraz daha büyük */
+.ani-icerik.sadece-foto { justify-content: center; }
+.ani-icerik.sadece-foto .polaroid { width: min(80vw, 360px, 52svh); }
+
+/* En sondaki dans eden kedi */
+.kedi-kutu { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 18px auto 0; }
+.kedi-cerceve { width: min(42vw, 170px, 24svh); aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: #ffe4ee;
+  border: 3px solid #fff3f8; box-shadow: 0 0 0 6px rgba(255,158,194,.25), 0 10px 30px rgba(255,120,170,.35), 0 0 40px rgba(255,170,205,.35); transform: rotate(-2deg); }
+.kedi-video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.kedi-ses { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: .9rem; color: #5a3150; background: #fff3f8;
+  border: 0; border-radius: 999px; padding: 7px 14px; box-shadow: 0 4px 14px rgba(255,120,170,.35); cursor: pointer; animation: kediNabiz 2.2s ease-in-out infinite; }
+.kedi-ses[aria-pressed="true"] { animation: none; background: #ff9ec2; color: #fff; }
+@keyframes kediNabiz { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (max-height: 760px) { .kedi-kutu { margin-top: 6px; gap: 6px; } .kedi-cerceve { width: min(30vw, 112px, 18svh); } .kedi-ses { padding: 5px 12px; font-size: .82rem; } }

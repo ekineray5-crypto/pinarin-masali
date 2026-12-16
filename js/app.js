@@ -368,7 +368,7 @@ function UYGULAMA() {
     var sy = sayfaOlustur("kapak", "Kapak", "", 4);
     if (SITE.kapakFoto) tumFotolar.push(SITE.kapakFoto);
     var tarih = DOGUM ? (DOGUM.d ? iki(DOGUM.d) + "." : "") + (DOGUM.m ? iki(DOGUM.m) + "." : "") + DOGUM.y : "";
-    var yildiz = el("button", { class: "gizli-yildiz", type: "button", "aria-label": "Küçük yıldız" }, ikon("i-isilti"));
+    var yildiz = String(SITE.gizliNot || "").trim() ? el("button", { class: "gizli-yildiz", type: "button", "aria-label": "Küçük yıldız" }, ikon("i-isilti")) : null;
     ekle(sy.el, [
       el("p", { class: "bir-varmis", "aria-label": "Bir varmış bir yokmuş..." }),
       el("div", { class: "leylek-kutu", html: LEYLEK_SAHNESI }),
@@ -377,7 +377,7 @@ function UYGULAMA() {
       SITE.giristeIsim === false ? el("div", { class: "kapak-isim-sarmal" }, yildiz) : el("div", { class: "kapak-isim-sarmal" }, [el("h1", { class: "kapak-isim", text: ISIM }), yildiz]),
       el("p", { class: "kaydir-ipucu" }, [el("span", { text: "Kaydır, masal başlasın ↓" })])
     ]);
-    GizliYildiz.bagla(yildiz);
+    if (yildiz) GizliYildiz.bagla(yildiz);
     return sayfaEkle(sy, "kapak", { metin: tarih || "Bir varmış bir yokmuş" }, { baslik: "Bir varmış bir yokmuş", ikon: "i-ay" });
   }
 
@@ -490,7 +490,8 @@ function UYGULAMA() {
     if (anahtar === "sevgililik") {
       sy.el.insertAdjacentHTML("beforeend", '<svg class="kirmizi-ip" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M50 0 C40 8 62 14 50 24 M50 72 C62 80 38 90 50 100"/></svg>');
     }
-    ekle(sy.el, el("div", { class: "ani-icerik" }, [fotoAlani, kart]));
+    var yaziVar = String(ani.baslik || "").trim() || String(ani.hikaye || "").trim() || ani.anlatan || meta.childNodes.length;
+    ekle(sy.el, el("div", { class: "ani-icerik" + (yaziVar ? "" : " sadece-foto") }, [fotoAlani, yaziVar ? kart : null]));
 
     sy.ilkGorunur = function () {
       if (t && DOGUM) say(yilSpan, Math.max(DOGUM.y, t.y - 6), t.y, 1400);
@@ -776,6 +777,35 @@ function UYGULAMA() {
     return sayfaEkle(sy, "final", { metin: "Bugüne kadar" }, { baslik: "Gün sayacı", ikon: "i-ay" });
   }
 
+  function kediKutusu(sy) {
+    if (!SITE.kediVideo) return null;
+    var v = el("video", { class: "kedi-video", src: SITE.kediVideo, poster: SITE.kediPoster || "", loop: "", muted: "", playsinline: "", "webkit-playsinline": "", preload: "metadata", "aria-label": "Dans eden kedi" });
+    v.muted = true;
+    var yazi = el("span", { text: "Sesi aç" });
+    var btn = el("button", { class: "kedi-ses", type: "button", "aria-pressed": "false" }, [el("span", { class: "kedi-ses-ikon", "aria-hidden": "true", text: "🔇" }), yazi]);
+    function sesAyarla(acik) {
+      v.muted = !acik;
+      btn.setAttribute("aria-pressed", acik ? "true" : "false");
+      btn.firstChild.textContent = acik ? "🔊" : "🔇";
+      yazi.textContent = acik ? "Sesi kapat" : "Sesi aç";
+      if (acik) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    function sesDegistir() {
+      var acilacak = v.muted;
+      sesAyarla(acilacak);
+    }
+    btn.addEventListener("click", sesDegistir);
+    v.addEventListener("click", sesDegistir);
+    var oncekiGorunur = sy.ilkGorunur;
+    sy.ilkGorunur = function () {
+      if (oncekiGorunur) oncekiGorunur();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    sy.ekrandanCikti = function () { v.pause(); if (!v.muted) sesAyarla(false); v.pause(); };
+    sy.ekranaGeldi = function () { if (sy.gorundu) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } };
+    return el("div", { class: "kedi-kutu satir-blok", style: "--i:11" }, [el("div", { class: "kedi-cerceve" }, [v]), btn]);
+  }
+
   function finalSon() {
     var sy = sayfaOlustur("final-son", "Final", "final-sayfa", 4);
     var basaDon = el("button", { class: "buton ikincil", type: "button", text: "Masalı baştan oku" });
@@ -786,6 +816,7 @@ function UYGULAMA() {
       ikon("i-kalp", "son-kalp"),
       el("p", { class: "son-soru satir-blok", style: "--i:1", text: "...ve sonsuza dek mutlu yaşadılar mı?" }),
       el("p", { class: "son-cevap satir-blok", style: "--i:8", text: "Hayır, hikaye daha yeni başlıyor." }),
+      kediKutusu(sy),
       el("div", { class: "son-butonlar satir-blok", style: "--i:14" }, [basaDon, paylas])
     ]);
     sy.yagmur = true;
@@ -1009,6 +1040,8 @@ function UYGULAMA() {
       girdiler.forEach(function (g) {
         var s = sayfalar[+g.target.getAttribute("data-i")];
         g.target.classList.toggle("ekranda", g.isIntersecting);
+        if (!g.isIntersecting && s.ekrandanCikti) s.ekrandanCikti();
+        else if (g.isIntersecting && s.ekranaGeldi) s.ekranaGeldi();
         var yeterli = g.isIntersecting && (g.intersectionRatio >= .5 || g.intersectionRect.height >= window.innerHeight * .5);
         if (yeterli && !s.gorundu) {
           s.gorundu = true;

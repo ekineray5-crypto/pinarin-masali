@@ -1,7 +1,7 @@
 /* Service worker: siteyi ve fotoğrafları önbelleğe alır, internet yokken de açılır.
    İçeriği güncellediğinde SURUM'u değiştirmen gerekmez (sayfalar önce internetten alınır),
-   ama fotoğrafı AYNI isimle değiştirirsen SURUM'u bir artır (örn. masal-v2). */
-var SURUM = "masal-v2";
+   ama fotoğrafı AYNI isimle değiştirirsen SURUM'u bir artır (örn. masal-v3). */
+var SURUM = "masal-v3";
 var CEKIRDEK = [
   "./", "index.html", "css/style.css", "fonts/fonts.css",
   "js/temalar.js", "js/parcaciklar.js", "js/app.js", "js/duzenle.js", "data/icerik.js",
@@ -20,7 +20,7 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
-function sesMi(url) { return /\.(m4a|mp3|ogg|opus|aac|wav)(\?|$)/i.test(url); }
+function sesMi(url) { return /\.(m4a|mp3|ogg|opus|aac|wav|mp4|webm|mov)(\?|$)/i.test(url); }
 function medyaMi(url) { return /\.(webp|jpe?g|png|gif|svg|avif|woff2?|ttf)(\?|$)/i.test(url); }
 
 self.addEventListener("fetch", function (e) {

@@ -29,15 +29,11 @@ window.SITE = {
   girisCumlesi: "Bir gün dünya biraz daha güzelleşti.",  // açılışta tarihin altındaki cümle
   giristeIsim: true,             // açılışta adı büyük yazılsın mı (true / false)
   tunelArkaFoto: "images/pinar/bebek-battaniye.webp",  // zaman tünelinin arkasında silik duran fotoğraf
-  mektup:
-    "Sevgilim,\n\n" +
-    "Bu sayfaları hazırlarken senin hayatının ne kadar güzel bir masal olduğunu bir kez daha gördüm. " +
-    "Minicik bir bebekken gülüşün, kocaman meraklı gözlerin, büyüdükçe kurduğun o güzel hayaller... " +
-    "Hepsi seni bugünkü sen yaptı.\n\n" +
-    "Ben bu masala sonradan katıldım ama her sayfasında olmak istiyorum.\n\n" +
-    "İyi ki doğdun, iyi ki varsın.\n\nSeni çok seviyorum.",
+  mektup: "",                    // boşsa mektup sayfası hiç görünmez
   imza: "",   // mektubun altındaki imza (boş bırakılabilir)
-  gizliNot: ""
+  gizliNot: "",                  // boşsa gizli yıldız hiç görünmez
+  kediVideo: "images/kedi/kedi.mp4",     // en sondaki dans eden kedi (sesli)
+  kediPoster: "images/kedi/kedi-poster.jpg"
 };
 
 /* ---------------------------------------------------------------------
@@ -48,7 +44,7 @@ window.SITE = {
    anlatan: boş bırakılabilir ("")
    --------------------------------------------------------------------- */
 window.ANILAR = [
-  /* Ekin'in düzenlemesiyle: fotoğraflar yazısız. Gençlik ve Sevgililik görselleri hâlâ ÖRNEK. */
+  /* Sıra: yaşa göre (tahmini).  */
   { donem: "Bebeklik", tarih: "", yer: "", baslik: "", hikaye: "",
     fotograflar: ["images/pinar/bebek-battaniye.webp"], anlatan: "" },
 
@@ -64,56 +60,105 @@ window.ANILAR = [
   { donem: "Bebeklik", tarih: "", yer: "", baslik: "", hikaye: "",
     fotograflar: ["images/pinar/kocaman-gozler.webp"], anlatan: "" },
 
-  { donem: "Gençlik", tarih: "", yer: "", baslik: "", hikaye: "",
-    fotograflar: ["images/ornek/genclik-1.svg", "images/ornek/genclik-2.svg"], anlatan: "" },
+  { donem: "Çocukluk", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/cocukluk-kanepe.webp"], anlatan: "" },
+
+  { donem: "Çocukluk", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/cocukluk-kasik.webp"], anlatan: "" },
+
+  { donem: "Çocukluk", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/cocukluk-salon.webp"], anlatan: "" },
+
+  { donem: "Çocukluk", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/cocukluk-pasta.webp"], anlatan: "" },
 
   { donem: "Gençlik", tarih: "", yer: "", baslik: "", hikaye: "",
-    fotograflar: ["images/ornek/genclik-3.svg"], anlatan: "" },
+    fotograflar: ["images/pinar/genclik-kirmizi-duvar.webp"], anlatan: "" },
+
+  { donem: "Gençlik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/genclik-pembe-kazak.webp"], anlatan: "" },
+
+  { donem: "Gençlik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/genclik-beyaz-sapka.webp"], anlatan: "" },
+
+  { donem: "Gençlik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/genclik-gece.webp"], anlatan: "" },
+
+  { donem: "Gençlik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/pinar/genclik-kapadokya.webp"], anlatan: "" },
 
   { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
-    fotograflar: ["images/ornek/sevgililik-1.svg"], anlatan: "" },
+    fotograflar: ["images/birlikte/ani-1.webp"], anlatan: "" },
 
   { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
-    fotograflar: ["images/ornek/sevgililik-2.svg", "images/ornek/sevgililik-3.svg"], anlatan: "" }
+    fotograflar: ["images/birlikte/ani-2.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-3.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-4.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-5.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-6.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-7.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-8.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-9.webp"], anlatan: "" }
 ];
 
 /* ---------------------------------------------------------------------
-   SENİ SEVENLERDEN — arkadaşlardan mesajlar (şimdilik ÖRNEK)
+   SENİ SEVENLERDEN — arkadaşlardan gerçek mesajlar
    Konuşma balonu olarak gösterilir. foto: küçük yuvarlak profil fotoğrafı olur. — arkadaş notları (bu sırayla gösterilir)
    foto: "images/notlar/ayse.webp" ya da boş ""
    ses:  "audio/notlar/ayse.m4a"   ya da boş ""
    --------------------------------------------------------------------- */
 window.NOTLAR = [
-  /* Yazılar ÖRNEK: her kişinin gerçek mesajıyla değiştir (Düzenle > Mesajlar). */
   { kimden: "Hana", kim: "",
-    not: "Canım Pınar'ım,\n\nİyi ki doğdun, iyi ki hayatımdasın! Seninle geçen her an kahkaha, her an güzel bir anı. Yeni yaşın sana kocaman mutluluklar getirsin.\n\nSeni çok seviyorum!",
+    not: "İyi ki doğdun pinar İyi ki yollarımız kesişmiş\nBirlikte öyle güzel anlar yaşadık ki evimden ne kadar uzakta olduğumu unuttum\nSeni çok seviyorum❤️^.^",
     foto: "", ses: "" },
 
   { kimden: "Yağmur", kim: "",
-    not: "Pınar,\n\nSenin gibi bir arkadaşım olduğu için çok şanslıyım. Gülüşün hiç eksik olmasın, tüm dileklerin bir bir gerçek olsun.\n\nNice mutlu yaşlara!",
+    not: "Mammis Pinarim doğum günün kutlu olsun iyi ki seni tanıdım seni çok seviyorum sen ben ve Ekin baba kocaman bir aileyiz önümüzdeki tüm doğum günlerini de ailecek kutlamak dileğiyle 👰🏻🤵🏻🧕🏽",
     foto: "", ses: "" },
 
   { kimden: "Miray", kim: "",
-    not: "İyi ki doğdun güzel insan! 21 yaşın en az senin kadar tatlı, en az senin kadar renkli olsun.",
-    foto: "", ses: "" },
-
-  { kimden: "Suğra", kim: "",
-    not: "Pınar'ım,\n\nYanında olmak hep iyi geliyor. Bu yeni yaşta da gözlerindeki o ışık hiç sönmesin. İyi ki varsın!",
+    not: "Birlikte klinikte krizden krize gireceğimiz nice yıllarımız olsun iyiki doğdun canım iyiki varsın seni çok seviyoruz umarım her yaşın seni daha da mutlu ederr",
     foto: "", ses: "" },
 
   { kimden: "Esma", kim: "",
-    not: "Doğum günün kutlu olsun canım! Kalbin hep huzurlu, yüzün hep gülsün. Nice birlikte kutlayacağımız yaşlara.",
+    not: "beraber kedi sevdiğimiz preklinikte yan yana beraber sinirlendiğimiz nice senelere olsun iyi ki tanıştık seni çok seviyorum yeni yaşın senin kadar güzel olsun pınarım iyi ki doğdun 🤍",
+    foto: "", ses: "" },
+
+  { kimden: "Suğra", kim: "",
+    not: "dogum gunun kutlu olsun pinar cakar cakiskan yeni yasin sana once saglik cunku en onemlisi bu sonra da gonlunden gecenleri getirsin nice 20 li yaslara iyi ki dogdun seni seviyorumm 🥳🕊️😽\n\nBu anlari gorunce agliyicaksin o da gozumun onune geldi haberin olsun",
     foto: "", ses: "" },
 
   { kimden: "Zeynep", kim: "",
-    not: "Canım arkadaşım,\n\nSeninle paylaştığımız her anı için teşekkür ederim. Yeni yaşın sana tüm güzellikleri getirsin. İyi ki doğdun!",
+    not: "İyi ki doğdun Pınar,  yeni yaşında gönlünden geçen her şey bir bir gerçek olsun. Hep mutlu ol, yüzün hep gülsün, iyi ki varsın canımm Mühehehehe",
     foto: "", ses: "" },
 
-  { kimden: "Marya", kim: "",
-    not: "Pınar,\n\nHayatıma kattığın neşe için iyi ki doğdun! Bu yıl tüm hayallerinin yılı olsun.",
+  { kimden: "Alim", kim: "",
+    not: "İyi ki dogdun yenge ekinle beraber nice yaşlara",
+    foto: "", ses: "" },
+
+  { kimden: "Tolga", kim: "",
+    not: "Sevgili yengem bu hayata yaptığın en guzel sey ekinle çıkmaktı bende bu sayede sana yenge diyebiliyorum iyiki doğdun umarım bu yıl istediğin gibi geçer",
     foto: "", ses: "" },
 
   { kimden: "Diren", kim: "",
-    not: "İyi ki doğdun Pınar! Nice güzel, kahkahalı ve bol şanslı yaşlara. Hep böyle kal!",
+    not: "Pınarço arkadaşım olduğun için çok teşekkür ederimm iyi ki doğdun iyi ki varsınnn, seviliyosunn ( ekinimi bana bırak )",
+    foto: "", ses: "" },
+
+  { kimden: "Ekin", kim: "",
+    not: "İyi ki doğdun güzelimm iyi ki yollarımız kesişti,beraber nice mutlu yıllara seni çook seviyorum 🥰🥰🥰😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😍😍😍😍",
     foto: "", ses: "" }
 ];
