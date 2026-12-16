@@ -29,8 +29,8 @@ window.SITE = {
   girisCumlesi: "Bir gün dünya biraz daha güzelleşti.",  // açılışta tarihin altındaki cümle
   giristeIsim: true,             // açılışta adı büyük yazılsın mı (true / false)
   tunelArkaFoto: "images/pinar/bebek-battaniye.webp",  // zaman tünelinin arkasında silik duran fotoğraf
-  mektup: "",                    // boşsa mektup sayfası hiç görünmez
-  imza: "",   // mektubun altındaki imza (boş bırakılabilir)
+  mektup: "İyi ki doğdun güzelimm iyi ki yollarımız kesişti,beraber nice mutlu yıllara seni çook seviyorum 🥰🥰🥰😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😍😍😍😍",
+  imza: "Ekin",   // mektubun altındaki imza (boş bırakılabilir)
   gizliNot: "",                  // boşsa gizli yıldız hiç görünmez
   kediVideo: "images/kedi/kedi.mp4",     // en sondaki dans eden kedi (sesli)
   kediPoster: "images/kedi/kedi-poster.jpg"
@@ -156,9 +156,5 @@ window.NOTLAR = [
 
   { kimden: "Diren", kim: "",
     not: "Pınarço arkadaşım olduğun için çok teşekkür ederimm iyi ki doğdun iyi ki varsınnn, seviliyosunn ( ekinimi bana bırak )",
-    foto: "", ses: "" },
-
-  { kimden: "Ekin", kim: "",
-    not: "İyi ki doğdun güzelimm iyi ki yollarımız kesişti,beraber nice mutlu yıllara seni çook seviyorum 🥰🥰🥰😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😍😍😍😍",
     foto: "", ses: "" }
 ];

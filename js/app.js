@@ -752,7 +752,7 @@ function UYGULAMA() {
     var z = zarfOlustur({ renk: "#f7cfe0", muhur: "#a8264f", harf: "", kime: "Sevgili " + yonelme(ISIM), kim: "Kalbimden, sana", etiket: "Mektubumu aç", kagitIcerik: icerik, id: "", acildiMi: false });
     ekle(sy.el, [
       el("h2", { class: "sayac-baslik", text: "Son sayfadan önce..." }),
-      el("p", { class: "zarf-ust-yazi", text: "Sana yazdığım bir mektup var" }),
+      el("p", { class: "zarf-ust-yazi", text: "Benden sana bir mektup var" }),
       z.sahne,
       el("p", { class: "zarf-ipucu" }, el("span", { text: "Mührü kırmak için dokun" })),
       z.kagit
