@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0b8"/><stop offset="1" stop-color="#e38aa8"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/><rect width="800" height="1000" fill="url(#r)"/>
+<g transform="translate(260 320) scale(1.6)"><ellipse cx="0" cy="0" rx="60" ry="72" fill="#fff2d6"/><rect x="-18" y="80" width="36" height="28" rx="6" fill="#9a6a55"/><path d="M-40 50 L-16 82 M40 50 L16 82" stroke="#9a6a55" stroke-width="4"/></g><g transform="translate(560 260) scale(1.1)"><ellipse cx="0" cy="0" rx="60" ry="72" fill="#ffb3c8"/><rect x="-18" y="80" width="36" height="28" rx="6" fill="#9a6a55"/><path d="M-40 50 L-16 82 M40 50 L16 82" stroke="#9a6a55" stroke-width="4"/></g><g transform="translate(470 560) scale(0.8)"><ellipse cx="0" cy="0" rx="60" ry="72" fill="#f5d0ff"/><rect x="-18" y="80" width="36" height="28" rx="6" fill="#9a6a55"/><path d="M-40 50 L-16 82 M40 50 L16 82" stroke="#9a6a55" stroke-width="4"/></g><path d="M0 860 q200 -120 400 -40 t400 -40 v220 h-800z" fill="#b56a84" opacity=".7"/>
+<text x="400" y="900" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#ffffff" opacity=".9">Kapadokya</text>
+<text x="400" y="950" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff" opacity=".7">örnek görsel · gerçek fotoğrafla değiştir</text>
+</svg>

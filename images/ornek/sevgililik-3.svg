@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b4c6"/><stop offset="1" stop-color="#c98aa8"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/><rect width="800" height="1000" fill="url(#r)"/>
+<path transform="translate(400 440) scale(4)" d="M0 30C-40 0-50-30-30-45c15-10 25-2 30 8 5-10 15-18 30-8 20 15 10 45-30 75z" fill="#fff" opacity="0.85"/><ellipse cx="160" cy="200" rx="22" ry="34" fill="#c9375f" opacity=".7" transform="rotate(20 160 200)"/><ellipse cx="640" cy="260" rx="22" ry="34" fill="#c9375f" opacity=".7" transform="rotate(-30 640 260)"/><ellipse cx="220" cy="760" rx="22" ry="34" fill="#c9375f" opacity=".7" transform="rotate(60 220 760)"/><ellipse cx="600" cy="720" rx="22" ry="34" fill="#c9375f" opacity=".7" transform="rotate(10 600 720)"/>
+<text x="400" y="900" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#ffffff" opacity=".9">Balonların altında</text>
+<text x="400" y="950" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff" opacity=".7">örnek görsel · gerçek fotoğrafla değiştir</text>
+</svg>

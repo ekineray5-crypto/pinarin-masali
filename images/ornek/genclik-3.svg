@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9c6dc"/><stop offset="1" stop-color="#a9b6ec"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/><rect width="800" height="1000" fill="url(#r)"/>
+<rect x="180" y="560" width="440" height="160" rx="30" fill="#fff" opacity=".85"/><rect x="220" y="590" width="70" height="60" rx="10" fill="#cdb4f5"/><rect x="320" y="590" width="70" height="60" rx="10" fill="#cdb4f5"/><rect x="420" y="590" width="70" height="60" rx="10" fill="#cdb4f5"/><rect x="520" y="590" width="70" height="60" rx="10" fill="#cdb4f5"/><circle cx="270" cy="740" r="30" fill="#6a4c7a"/><circle cx="530" cy="740" r="30" fill="#6a4c7a"/>
+<text x="400" y="900" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#ffffff" opacity=".9">Yeni bir şehir</text>
+<text x="400" y="950" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff" opacity=".7">örnek görsel · gerçek fotoğrafla değiştir</text>
+</svg>

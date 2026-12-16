@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb8cf"/><stop offset="1" stop-color="#b9a3e3"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/><rect width="800" height="1000" fill="url(#r)"/>
+<circle cx="400" cy="640" r="200" fill="#ffe6c0" opacity=".9"/><rect y="640" width="800" height="360" fill="#c58ad6" opacity=".55"/><rect x="220" y="690" width="360" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="280" y="730" width="240" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="340" y="770" width="120" height="8" rx="4" fill="#fff" opacity=".6"/><text x="200" y="300" font-size="120" fill="#fff" opacity=".85">♪</text><text x="560" y="260" font-size="140" fill="#fff" opacity=".85">♫</text>
+<text x="400" y="900" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#ffffff" opacity=".9">Gün batımı</text>
+<text x="400" y="950" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#ffffff" opacity=".7">örnek görsel · gerçek fotoğrafla değiştir</text>
+</svg>
