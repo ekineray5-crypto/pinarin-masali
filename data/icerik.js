@@ -112,7 +112,10 @@ window.ANILAR = [
     fotograflar: ["images/birlikte/ani-8.webp"], anlatan: "" },
 
   { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
-    fotograflar: ["images/birlikte/ani-9.webp"], anlatan: "" }
+    fotograflar: ["images/birlikte/ani-9.webp"], anlatan: "" },
+
+  { donem: "Sevgililik", tarih: "", yer: "", baslik: "", hikaye: "",
+    fotograflar: ["images/birlikte/ani-10.webp"], anlatan: "" }
 ];
 
 /* ---------------------------------------------------------------------
